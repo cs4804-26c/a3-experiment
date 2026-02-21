@@ -1,112 +1,72 @@
-Assignment 3 - Replicating a Classic Experiment  
-===
+Members: Zoe Fisk, Skyler Lin, Morgan Vasiliou
 
-For the scope of this project, assume the role of a scientist who runs experiments for a living.
+Link to study: https://cs4804-msz.github.io/MSZ-Project3/rrnl/
 
-For example: 
+# Note
+We did not replicate the Cleveland and McGill study and instead chose another study to replicate. We checked our study with Professor Harrison and got confirmation that our study would be ok to replicate in Vega. Additionally, the visualization type we chose to replicate is a part of our MQP. Our MQP team consists of the members of this team (Zoe Fisk, Skyler Lin, Morgan Vasiliou) and another student from this CS4804 class, Zach Medailleu. Zach contributed to the technical and design achievements of these number lines.
 
-Q: How do we know that bar charts are "better" than pie charts?  
-A: Controlled experiments!
+# Original Study
+In 2022, Liu et al. published a paper exploring how various contextual cues influence digital health information for younger vs. older adults using eye-tracking (https://doi.org/10.3390/su142416506). This study explored a visualization type called reference range number lines (RRNLs), which are a variant of number lines where an exact value is indicated along a scale and categorical ranges are visually noted along that scale (e.g., normal and abnormal ranges).
 
-In this assignment you'll implement a simple controlled experiment using some of the visualizations you’ve been building in this class. 
-You'll need to develop support code for the experiment sequence, results file output, and other experiment components. 
-(These are all simple with Javascript buttons and forms.)
-The main goals for you are to a) test at least three competing visualizations or experiment conditions, b) implement data/stimuli generation and error calculation functions (if following the baseline, use Cleveland and McGill's 1984 paper and Heer and Bostock's 2010 replication), c) run the experiment with 10 participants (or equivalent number of trials), and d) do basic analysis and reporting of the results.
+The variables for this study were age and visualization type. Age was classified into younger (age 18-40 years old) and older (60+ years old). Visualization types were classified as A, B, C, and D where each subsequent visualization added another contextual cue from the previous one. A was a RRNL with no color, B was the same visualization with colored reference ranges, C was the same as Vis B but included category labels (low, normal, high), and D was the same as C but included a speech bubble to indicate the average value for the participants age and sex along the number line.
 
-For this assignment you should aim to write everything from scratch. For experimentation it is often necessary to control all elements of the chart.
-You should definitely *reference* demo programs from books or the web, and if you do please provide a References section with links at the end of your Readme.
+Figure 1: Examples of original stimuli from the study.
+![](README-images/originalStudyVisExamples.png)
 
-Going Beyond Cleveland-McGill
----
+In the original study, participants were shown a RRNL showing blood glucose or blood pressure values and were asked to indicate the exact value being shown on the number line and whether or not that value fell within normal ranges. The accuracy and time of task completion were measured, as were eye-tracking measures such as time to first fixation. Because of convenience sampling constraints, we were not able to collect data on older adults (60+) and only collected data for young adults (18-40). Additionally, we were not able to use eye-tracking measures because of equipment constraints. Our project instead focuses on replicating the accuracy and time of completion results for all visualization types for younger adults.
 
-Several have expressed interest in conducting surveys of various sorts. I encourage you go move beyond Cleveland and McGill if you can think of other interesting visualization experiment designs and corresponding analyses. 
+# Our study
+We recreated each of the visualization types for both normal and abnormal results of blood glucose and blood pressure conditions as done in the original study.
 
-You might study how people interpret COVID visualizations or design an experiment on shapes or color, for example.
-If you decide to go in a custom route, do plan to sync with staff so we can help you set acceptable parameters that would be fair to folks following the original route.
+Figure 2: Our replicated visualizations using Vega.
+![](README-images/OurReplicatedRRNLs.png) 
 
-(Basically, we still want you to do a multi-trial study with each participant, to raise the chance that you get solid results.)
+This amassed to 16 total visualizations: 4 vis types x 2 possibilities for normal x 2 test measures.
 
-How you measure "error" and similar facets also matter. But you can't go wrong with finding a good visualization study online to start from :)
+In our study, participants were shown one of the 16 visualizations and asked 4 questions: 2 asking for the exact value of each number line and 2 asking for value interpretation of each value. For example, a blood pressure visualization including both systolic and diastolic values, such as the above number lines, would be accompanied by these 4 questions:
 
-Requirements
----
+1. What is the systolic value?
+2. What is the diastolic value?
+3. Is the systolic value normal?
+4. Is the diastolic value normal?
 
-- Look it over Cleveland and McGill's original experiment (see the section below) and [watch this video](https://www.loom.com/share/636660b72d00436a8ae910f91d67a0c7) to get a sense of the experiment structure and where your visualizations will go.
-- When viewing the example experiment video, note the following:
-    - Trials are in random order.  
-    - Each trial has a randomly generated set of 5-10 data points.  
-    - Two of these data points are marked.  
-    - (Note: the experiment UI and User Experience could be better. Plenty of design achievements here).
-- Implement the data generation code **as described in the Cleveland & McGill and Heer & Bostock papers**. 
-    - The goal is to generate a set of random datapoints (usually 5 or 10, with values be between 0 and 100) and to mark two of them for comparison in the trial. 
-- Add 3 visualizations (i.e. conditions) to your experiment. When you are adding these visualizations, think about *why* these visualizations are interesting to test. In other words, keep in mind a *testable hypothesis* for each of the added visualization. Some good options include bar charts, pie charts, stacked-bar charts, and treemaps. You can also rotate your bar chart to be horizontal or upside-down as one of your conditions. You are encouraged to test unorthodox charts -- radar charts come to mind, but there are MANY possibilities here-- feel free to be creative!
-    - Follow the style from Cleveland and McGill closely (e.g. no color, simple lines) unless you are specifically testing a hypothesis (e.g. color versus no color). Pay attention to spacing between elements like bars. Do not mark bars for comparison using color-- this makes the perceptual task too easy.
-- After each trial, implement code that grades and stores participant’s responses.
-- At the end of the experiment, to get the data, one easy option use Javascript to show the data from the current experiment\* (i.e. a comma separated list in a text box) and copy it into your master datafile. See the Background section below for an example of what this file should look like. (\*Alternately implement a server, if you're experienced with that sort of thing.)
+The time it took to complete the four questions was recorded. The participant completed this task with 8 different visualizations then was given a 2 minutes break, and completed the last 8 visualizations. The visualizations were shown in random order. At the end of the study, the participant was shown their answer and the correct answer for each question.
 
-** DATA SCIENTISTS! IT IS YOUR TIME TO SHINE **
+## Data Analysis
+We replicated the data analysis for all visualizations types and younger adults for this study with one limitation. Because of how our ReVisit study was designed, we did not have different task completion times for the two different question types. Instead, we collected the task completion time it took to answer all four questions for a visualization and plotted that against the vis types. With this limitation in mind, we tried our best to replicate Table 1 (Task completion time and accuracy rate by visualizations and age.) and Figure 3 (Interaction effects of visualization and age on accuracy rate and task completion time for the verbatim comprehension task and the value interpretation task.) from the original study. Our results are as follows:
 
-- Figure out how to calculate "Error", the difference between the true percentage and the reported percentage.
-- Scale this error using Cleveland and McGill’s log-base-2 error equation. For details, see the background section (there’s a figure with the equation). This becomes your “Error” column in the output. Make sure you use whole percentages (not decimal) in the log-base-2 equation. Make sure you handle the case of when a person gets the exact percentage correct (log-base-2 of 1/8 is -3, it is better to set this to 0). 
-- Run your experiment with 10 or more participants, or-- make sure you get at least 200 trials **per visualization type** in total.  
-    - Grab friends or people in the class.   
-    - Run at least 20 trials per visualization type, per participant. This is to ensure that you cover the range of possible answers (e.g. 5%, 10%, ..., 95%)
-- Make sure to save the resulting CSV after each participant. Compile the results into a master csv file (all participants, all trials).
-- Produce a README with figures that shows the visualizations you tested and results, ordered by best performance to worst performance. Follow the modern Cleveland-McGill figure below -- though note that using names instead of icons is fine.
-- To obtain the ranking, calculate and report the average log2Error for each visualization across all trials and participants. This should be straightforward to do in a spreadsheet.
-- Use Bootstrapped 95\% confidence intervals for your error upper and lower bounds. Include these in your figures. Bootstrapped confidence intervals are easily implemented in R + ggplot2 using the `stat_summary` geom. You can also use Excel, Python, or many many other tools. Bootstrapped 95% CIs are **very** useful in modern experiment practice.
-- Include example images of each visualization as they appeared in your experiment (i.e. if you used a pie chart show the actual pie chart you used in the experiment along with the markings, not an example from Google Images).
+Table 1: Interaction effects of visualization on accuracy rate and task completion.
 
-## General Requirements
+![](Visualization Graphs/MSZ table 1.png)
 
-0. Your code should be forked from the GitHub repo and linked using GitHub pages.
-2. Your project should use d3 to build visualizations. 
-3. Your writeup (readme.md in the repo) should contain the following:
+Figure 3: Average accuracy rate by visualization type for verbatim task. Error bars show standard errors.
 
-- Working link to the experiment hosted on gh-pages or some other site.
-- Concise description and screenshot of your experiment.
-- Description of the technical achievements you attempted with this project.
-- Description of the design achievements you attempted with this project.
+![](Visualization Graphs/verbatim_graph.png)
 
-Background
----
+Figure 4: Average accuracy rate by visualization type for value interpretation task. Error bars show standard errors.
 
-In 1984, William Cleveland and Robert McGill published the results of several controlled experiments that pitted bar charts against pies and stacked-bar variants. 
-Their paper (http://www.cs.ubc.ca/~tmm/courses/cpsc533c-04-spr/readings/cleveland.pdf) (http://info.slis.indiana.edu/~katy/S637-S11/cleveland84.pdf) is considered a key paper in data visualization.
-In particular, they ran a psychology-style experiment where users were shown a series of randomly-generated charts with two graphical elements marked like this:
+![](Visualization Graphs/value_graph.png)
 
-![cleveland bar chart](img/cleveland-bar.png)
+Figure 5: Average task completion time by visualization type. Error bars show standard errors.
 
-Participants were then asked, "What percentage is the smaller of the larger?". 
-This was repeated hundreds of time with varying data and charts. 
-By the end of the study, Cleveland and McGill had amassed a large dataset that looked like this:
+![](Visualization Graphs/Time_completion_graph.png)
 
-![cleveland table](img/cleveland-table.png)
+## Brief Analysis of our Results
 
-__Log-base-2 or "cm-error"__: The true percent is the actual percentage of the smaller to the larger, while the reported percent is what participants reported. 
-Cleveland and McGill recognized that their analyses would be biased if they took `abs(ReportedPercent – TruePercent)` as their score for error. 
-To compensate, they came up with a logarithmic scale for error with this equation:
+For young adults in the original study, they found that accuracy rate for the verbatim tasks slightly decreased from Vis type B to C to D, resulting in Vis D have the lowest verbatim accuracy rate. We did not replicate that trend, and instead found that the Vis B and Vis D were of comparable accuracy rates and are the two highest accuracy rates for verbatim tasks (Figure 3). We also found that Vis D had the highest value interpretation task accuracy rate and Vis A had the lowest (Figure 4).
 
-![cleveland equation](img/cleveland-equation.png)
+We did replicate some trends with task completion time. In the original study, Vis D had the highest task completion time for young adults completing both verbatim and value interpretation tasks. This trend also occurred in our results with Vis D having the higest average task completion time (Figure 5). Other than this, we did not replicate the task completion time. However, this is hard to say with full assurance since we did not separate the task completion time for verbatim and value interpretation tasks as was done originally.
 
-You’ll be implementing this error score as part of the lab. 
-(Hint: it’s not a trick question, this is just to familiarize you with the experiment protocol). 
-With this Cleveland-McGill error score you can better compare the performance of the charts you test to figure out which one performs the best.
+The original study concluded that the "four visualizations achieved comparable task performance," which indicated that adding contextual cues would not cause aditional mental workload. Our results support this as well since all average accuracy rates across vis type and question type were above 98%. We can not conclusively say whether adding contextual cues affects task completion time and efficiency because task completion time did not continuously increase with the addition of contextual cues.
 
-As a baseline, compare your average Error scores to the following chart, which include both Cleveland and McGill’s results as well as more recent extensions of this experiment (lower error indicates better performance, and error bars are bootstrapped 95% confidence intervals (`http://en.wikipedia.org/wiki/Confidence_interval#Meaning_and_interpretation`)):
+# Technical Achievements
+- Created a Vega file of a basic RRNL that could be manipulated for further customization (Zach Medailleu completed this).
+- Incorporated a ReVisit page that included a mandatory break time.
+- Incorporated a ReVisit page that showed each question answered and whether the participant got the answer correct or incorrect.
 
-![cleveland results](img/cleveland-results.png)
-
-GitHub Details
----
-
-- Fork the GitHub Repository. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "master" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help.
-- Edit this README.md with a link to your gh-pages site: e.g. http://YourUsernameGoesHere.github.io/Experiment/index.html
-- Replace this file (README.md) with your writeup and Design/Technical achievements.
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Name your submission using the following scheme: 
-```
-a3-FirstLastnameMember1-FirstLastnameMember2-FirstLastnameMember3-...
-```
+# Design Achievements
+- Replicated the orientation of the arrow in each of the RRNLs (on top of the number line pointing down at the value).
+- Replicated the speech bubble design of Vis type D for each graph.
+- Oriented multiple HTML elements so the relative orientation of RRNLs and text could be replicated from the study (Zach Medailleu assisted with orienting multiple RRNLs).
+- Visual design of the ReVisit page entitled "study-results" that showed each question and the participant's accuracy.
+- Visual design of the ReVisit page entitled "break-time" that enforced a mandatory break time for participants.
