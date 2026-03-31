@@ -1,0 +1,41 @@
+name: Deploy To GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  deploy-main:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    if: ${{ github.ref == 'refs/heads/main' }}
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: lts/*
+          cache: 'yarn'
+          # This tells the setup-node action exactly where to look for the lockfile
+          cache-dependency-path: revisit/yarn.lock
+
+      - name: Install and Build
+        run: |
+          cd revisit
+          yarn install --immutable
+          yarn build
+
+      - uses: peaceiris/actions-gh-pages@v3
+        name: Deploy
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Points to the dist folder inside your subfolder
+          publish_dir: ./revisit/dist
